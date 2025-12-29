@@ -9,29 +9,29 @@ export default function NotesClient() {
 
   const createNote = async (e) => {
     e.preventDefault();
-    if(!title.trim() || !content.trim()) {
-        return;
+    if (!title.trim() || !content.trim()) {
+      return;
     }
     setLoding(true);
     try {
-        const response = await fetch("/api/notes",{
-         method: "POST",
-         headers: {
-            "Content-Type" : "application/json",
-         },
-         body: JSON.stringify({title,content})
-        })
-        const result = await response.json();
-        console.log(result)
-        setLoding(false)
+      const response = await fetch("/api/notes", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ title, content }),
+      });
+      const result = await response.json();
+      console.log(result);
+      setLoding(false);
     } catch (error) {
-        
+      console.error("Error createing notes", error);
     }
-  }
+  };
 
   return (
     <div className="space-y-6">
-      <form className="bg-white p-6 rounded-lg shadow-md">
+      <form onSubmit={createNote} className="bg-white p-6 rounded-lg shadow-md">
         <h2 className="text-lg font-semibold mb-4">Create New Note</h2>
         <div className=" space-y-4">
           <input

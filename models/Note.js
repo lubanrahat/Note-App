@@ -1,21 +1,21 @@
 import mongoose from "mongoose";
 
-const noteSchema = new mongoose.Schema(
+const NoteSchema = new mongoose.Schema(
   {
     title: {
       type: String,
       required: true,
-      maxLength: 100,
+      trim: true,
     },
     content: {
       type: String,
       required: true,
-      maxLength: 100,
+      trim: true,
     },
   },
-  { timeseries: true }
+  { timestamps: true }
 );
 
-const Note = mongoose.model("Note", noteSchema);
+const Note = mongoose.models.Note || mongoose.model("Note", NoteSchema);
 
 export default Note;
